@@ -17,4 +17,19 @@
     <PackageVersion Include="SixLabors.ImageSharp.Drawing" Version="2.1.7" />
     <PackageVersion Include="System.CommandLine" Version="2.0.5" />
   </ItemGroup>
+  <!--
+    ImageSharp 3.1.12 advisories: only used by PlaylistExporter.GetCoverAsync to decode the embedded
+    cover.png and encode a JPEG. The vulnerable code paths (TIFF codecs, HistogramEqualization, ICC CLUT
+    parsing of untrusted input) are not reachable. Patched 3.2.0+/4.1.2+ require a Six Labors license key
+    at build time, so suppress until the cover generator is migrated away from ImageSharp.
+    Without this, Release builds fail because TreatWarningsAsErrors is on for non-Debug configurations.
+  -->
+  <ItemGroup>
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j3p4-wp97-rph4" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j9gm-c75j-xc9q" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-jjfr-hcj7-qf5w" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-v76p-62qx-wwq2" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-wmxv-xphr-5c9g" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-gwg2-r3hj-4w44" />
+  </ItemGroup>
 </Project>
